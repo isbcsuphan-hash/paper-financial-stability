@@ -1,0 +1,271 @@
+﻿scenario,model,actual,predicted,n
+S1,Tree,Unstable,Unstable,2018
+S1,Tree,Unstable,Moderate,134
+S1,Tree,Unstable,Stable,0
+S1,Tree,Moderate,Unstable,127
+S1,Tree,Moderate,Moderate,1926
+S1,Tree,Moderate,Stable,119
+S1,Tree,Stable,Unstable,0
+S1,Tree,Stable,Moderate,111
+S1,Tree,Stable,Stable,2049
+S1,Random Forest,Unstable,Unstable,2059
+S1,Random Forest,Unstable,Moderate,93
+S1,Random Forest,Unstable,Stable,0
+S1,Random Forest,Moderate,Unstable,64
+S1,Random Forest,Moderate,Moderate,2060
+S1,Random Forest,Moderate,Stable,48
+S1,Random Forest,Stable,Unstable,0
+S1,Random Forest,Stable,Moderate,90
+S1,Random Forest,Stable,Stable,2070
+S1,Logistic Regression,Unstable,Unstable,2090
+S1,Logistic Regression,Unstable,Moderate,62
+S1,Logistic Regression,Unstable,Stable,0
+S1,Logistic Regression,Moderate,Unstable,38
+S1,Logistic Regression,Moderate,Moderate,2101
+S1,Logistic Regression,Moderate,Stable,33
+S1,Logistic Regression,Stable,Unstable,0
+S1,Logistic Regression,Stable,Moderate,33
+S1,Logistic Regression,Stable,Stable,2127
+S1,kNN,Unstable,Unstable,1661
+S1,kNN,Unstable,Moderate,473
+S1,kNN,Unstable,Stable,18
+S1,kNN,Moderate,Unstable,521
+S1,kNN,Moderate,Moderate,1198
+S1,kNN,Moderate,Stable,453
+S1,kNN,Stable,Unstable,44
+S1,kNN,Stable,Moderate,436
+S1,kNN,Stable,Stable,1680
+S1,Neural Network,Unstable,Unstable,2141
+S1,Neural Network,Unstable,Moderate,11
+S1,Neural Network,Unstable,Stable,0
+S1,Neural Network,Moderate,Unstable,15
+S1,Neural Network,Moderate,Moderate,2148
+S1,Neural Network,Moderate,Stable,9
+S1,Neural Network,Stable,Unstable,0
+S1,Neural Network,Stable,Moderate,16
+S1,Neural Network,Stable,Stable,2144
+S2,Tree,Unstable,Unstable,1846
+S2,Tree,Unstable,Moderate,303
+S2,Tree,Unstable,Stable,3
+S2,Tree,Moderate,Unstable,273
+S2,Tree,Moderate,Moderate,1671
+S2,Tree,Moderate,Stable,228
+S2,Tree,Stable,Unstable,6
+S2,Tree,Stable,Moderate,247
+S2,Tree,Stable,Stable,1907
+S2,Random Forest,Unstable,Unstable,1965
+S2,Random Forest,Unstable,Moderate,187
+S2,Random Forest,Unstable,Stable,0
+S2,Random Forest,Moderate,Unstable,164
+S2,Random Forest,Moderate,Moderate,1901
+S2,Random Forest,Moderate,Stable,107
+S2,Random Forest,Stable,Unstable,1
+S2,Random Forest,Stable,Moderate,180
+S2,Random Forest,Stable,Stable,1979
+S2,Logistic Regression,Unstable,Unstable,1958
+S2,Logistic Regression,Unstable,Moderate,190
+S2,Logistic Regression,Unstable,Stable,4
+S2,Logistic Regression,Moderate,Unstable,167
+S2,Logistic Regression,Moderate,Moderate,1826
+S2,Logistic Regression,Moderate,Stable,179
+S2,Logistic Regression,Stable,Unstable,0
+S2,Logistic Regression,Stable,Moderate,182
+S2,Logistic Regression,Stable,Stable,1978
+S2,kNN,Unstable,Unstable,1465
+S2,kNN,Unstable,Moderate,558
+S2,kNN,Unstable,Stable,129
+S2,kNN,Moderate,Unstable,634
+S2,kNN,Moderate,Moderate,885
+S2,kNN,Moderate,Stable,653
+S2,kNN,Stable,Unstable,150
+S2,kNN,Stable,Moderate,493
+S2,kNN,Stable,Stable,1517
+S2,Neural Network,Unstable,Unstable,2097
+S2,Neural Network,Unstable,Moderate,55
+S2,Neural Network,Unstable,Stable,0
+S2,Neural Network,Moderate,Unstable,54
+S2,Neural Network,Moderate,Moderate,2082
+S2,Neural Network,Moderate,Stable,36
+S2,Neural Network,Stable,Unstable,0
+S2,Neural Network,Stable,Moderate,42
+S2,Neural Network,Stable,Stable,2118
+S3,Tree,Unstable,Unstable,1850
+S3,Tree,Unstable,Moderate,301
+S3,Tree,Unstable,Stable,1
+S3,Tree,Moderate,Unstable,273
+S3,Tree,Moderate,Moderate,1654
+S3,Tree,Moderate,Stable,245
+S3,Tree,Stable,Unstable,0
+S3,Tree,Stable,Moderate,228
+S3,Tree,Stable,Stable,1932
+S3,Random Forest,Unstable,Unstable,1959
+S3,Random Forest,Unstable,Moderate,193
+S3,Random Forest,Unstable,Stable,0
+S3,Random Forest,Moderate,Unstable,132
+S3,Random Forest,Moderate,Moderate,1941
+S3,Random Forest,Moderate,Stable,99
+S3,Random Forest,Stable,Unstable,0
+S3,Random Forest,Stable,Moderate,174
+S3,Random Forest,Stable,Stable,1986
+S3,Logistic Regression,Unstable,Unstable,1939
+S3,Logistic Regression,Unstable,Moderate,205
+S3,Logistic Regression,Unstable,Stable,8
+S3,Logistic Regression,Moderate,Unstable,188
+S3,Logistic Regression,Moderate,Moderate,1818
+S3,Logistic Regression,Moderate,Stable,166
+S3,Logistic Regression,Stable,Unstable,5
+S3,Logistic Regression,Stable,Moderate,184
+S3,Logistic Regression,Stable,Stable,1971
+S3,kNN,Unstable,Unstable,1378
+S3,kNN,Unstable,Moderate,572
+S3,kNN,Unstable,Stable,202
+S3,kNN,Moderate,Unstable,704
+S3,kNN,Moderate,Moderate,797
+S3,kNN,Moderate,Stable,671
+S3,kNN,Stable,Unstable,226
+S3,kNN,Stable,Moderate,457
+S3,kNN,Stable,Stable,1477
+S3,Neural Network,Unstable,Unstable,2076
+S3,Neural Network,Unstable,Moderate,76
+S3,Neural Network,Unstable,Stable,0
+S3,Neural Network,Moderate,Unstable,55
+S3,Neural Network,Moderate,Moderate,2069
+S3,Neural Network,Moderate,Stable,48
+S3,Neural Network,Stable,Unstable,0
+S3,Neural Network,Stable,Moderate,47
+S3,Neural Network,Stable,Stable,2113
+S3p,Tree,Unstable,Unstable,1873
+S3p,Tree,Unstable,Moderate,278
+S3p,Tree,Unstable,Stable,1
+S3p,Tree,Moderate,Unstable,234
+S3p,Tree,Moderate,Moderate,1718
+S3p,Tree,Moderate,Stable,220
+S3p,Tree,Stable,Unstable,0
+S3p,Tree,Stable,Moderate,197
+S3p,Tree,Stable,Stable,1963
+S3p,Random Forest,Unstable,Unstable,1990
+S3p,Random Forest,Unstable,Moderate,162
+S3p,Random Forest,Unstable,Stable,0
+S3p,Random Forest,Moderate,Unstable,131
+S3p,Random Forest,Moderate,Moderate,1955
+S3p,Random Forest,Moderate,Stable,86
+S3p,Random Forest,Stable,Unstable,0
+S3p,Random Forest,Stable,Moderate,159
+S3p,Random Forest,Stable,Stable,2001
+S3p,Logistic Regression,Unstable,Unstable,1946
+S3p,Logistic Regression,Unstable,Moderate,198
+S3p,Logistic Regression,Unstable,Stable,8
+S3p,Logistic Regression,Moderate,Unstable,184
+S3p,Logistic Regression,Moderate,Moderate,1820
+S3p,Logistic Regression,Moderate,Stable,168
+S3p,Logistic Regression,Stable,Unstable,4
+S3p,Logistic Regression,Stable,Moderate,184
+S3p,Logistic Regression,Stable,Stable,1972
+S3p,kNN,Unstable,Unstable,1862
+S3p,kNN,Unstable,Moderate,275
+S3p,kNN,Unstable,Stable,15
+S3p,kNN,Moderate,Unstable,249
+S3p,kNN,Moderate,Moderate,1770
+S3p,kNN,Moderate,Stable,153
+S3p,kNN,Stable,Unstable,12
+S3p,kNN,Stable,Moderate,274
+S3p,kNN,Stable,Stable,1874
+S3p,Neural Network,Unstable,Unstable,2113
+S3p,Neural Network,Unstable,Moderate,39
+S3p,Neural Network,Unstable,Stable,0
+S3p,Neural Network,Moderate,Unstable,30
+S3p,Neural Network,Moderate,Moderate,2130
+S3p,Neural Network,Moderate,Stable,12
+S3p,Neural Network,Stable,Unstable,0
+S3p,Neural Network,Stable,Moderate,23
+S3p,Neural Network,Stable,Stable,2137
+S4,Tree,Unstable,Unstable,1586
+S4,Tree,Unstable,Moderate,530
+S4,Tree,Unstable,Stable,36
+S4,Tree,Moderate,Unstable,543
+S4,Tree,Moderate,Moderate,1134
+S4,Tree,Moderate,Stable,495
+S4,Tree,Stable,Unstable,69
+S4,Tree,Stable,Moderate,610
+S4,Tree,Stable,Stable,1481
+S4,Random Forest,Unstable,Unstable,1615
+S4,Random Forest,Unstable,Moderate,523
+S4,Random Forest,Unstable,Stable,14
+S4,Random Forest,Moderate,Unstable,521
+S4,Random Forest,Moderate,Moderate,1139
+S4,Random Forest,Moderate,Stable,512
+S4,Random Forest,Stable,Unstable,20
+S4,Random Forest,Stable,Moderate,538
+S4,Random Forest,Stable,Stable,1602
+S4,Logistic Regression,Unstable,Unstable,1618
+S4,Logistic Regression,Unstable,Moderate,492
+S4,Logistic Regression,Unstable,Stable,42
+S4,Logistic Regression,Moderate,Unstable,532
+S4,Logistic Regression,Moderate,Moderate,1040
+S4,Logistic Regression,Moderate,Stable,600
+S4,Logistic Regression,Stable,Unstable,30
+S4,Logistic Regression,Stable,Moderate,488
+S4,Logistic Regression,Stable,Stable,1642
+S4,kNN,Unstable,Unstable,1278
+S4,kNN,Unstable,Moderate,529
+S4,kNN,Unstable,Stable,345
+S4,kNN,Moderate,Unstable,756
+S4,kNN,Moderate,Moderate,623
+S4,kNN,Moderate,Stable,793
+S4,kNN,Stable,Unstable,326
+S4,kNN,Stable,Moderate,476
+S4,kNN,Stable,Stable,1358
+S4,Neural Network,Unstable,Unstable,1642
+S4,Neural Network,Unstable,Moderate,500
+S4,Neural Network,Unstable,Stable,10
+S4,Neural Network,Moderate,Unstable,550
+S4,Neural Network,Moderate,Moderate,1051
+S4,Neural Network,Moderate,Stable,571
+S4,Neural Network,Stable,Unstable,18
+S4,Neural Network,Stable,Moderate,495
+S4,Neural Network,Stable,Stable,1647
+S5,Tree,Unstable,Unstable,723
+S5,Tree,Unstable,Moderate,746
+S5,Tree,Unstable,Stable,683
+S5,Tree,Moderate,Unstable,746
+S5,Tree,Moderate,Moderate,777
+S5,Tree,Moderate,Stable,649
+S5,Tree,Stable,Unstable,710
+S5,Tree,Stable,Moderate,805
+S5,Tree,Stable,Stable,645
+S5,Random Forest,Unstable,Unstable,695
+S5,Random Forest,Unstable,Moderate,730
+S5,Random Forest,Unstable,Stable,727
+S5,Random Forest,Moderate,Unstable,712
+S5,Random Forest,Moderate,Moderate,726
+S5,Random Forest,Moderate,Stable,734
+S5,Random Forest,Stable,Unstable,709
+S5,Random Forest,Stable,Moderate,754
+S5,Random Forest,Stable,Stable,697
+S5,Logistic Regression,Unstable,Unstable,492
+S5,Logistic Regression,Unstable,Moderate,842
+S5,Logistic Regression,Unstable,Stable,818
+S5,Logistic Regression,Moderate,Unstable,492
+S5,Logistic Regression,Moderate,Moderate,865
+S5,Logistic Regression,Moderate,Stable,815
+S5,Logistic Regression,Stable,Unstable,500
+S5,Logistic Regression,Stable,Moderate,865
+S5,Logistic Regression,Stable,Stable,795
+S5,kNN,Unstable,Unstable,611
+S5,kNN,Unstable,Moderate,868
+S5,kNN,Unstable,Stable,673
+S5,kNN,Moderate,Unstable,649
+S5,kNN,Moderate,Moderate,894
+S5,kNN,Moderate,Stable,629
+S5,kNN,Stable,Unstable,571
+S5,kNN,Stable,Moderate,904
+S5,kNN,Stable,Stable,685
+S5,Neural Network,Unstable,Unstable,697
+S5,Neural Network,Unstable,Moderate,660
+S5,Neural Network,Unstable,Stable,795
+S5,Neural Network,Moderate,Unstable,760
+S5,Neural Network,Moderate,Moderate,688
+S5,Neural Network,Moderate,Stable,724
+S5,Neural Network,Stable,Unstable,688
+S5,Neural Network,Stable,Moderate,691
+S5,Neural Network,Stable,Stable,781

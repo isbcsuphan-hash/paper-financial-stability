@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สาธิตการจำแนกระดับความมั่นคงทางการเงิน (S3′)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: แบบฟอร์มสามหมวดด้านซ้าย แผงผลลัพธ์ติดด้านขวาบนจอกว้าง และเรียงต่อกันบนจอแคบ */
+:root {
+  --bg: #F2F5F4;
+  --surface: #FFFFFF;
+  --field: #EDF1F0;
+  --ink: #15201E;
+  --muted: #5A6763;
+  --line: #D3DCD9;
+  --accent: #0D6A65;
+  --accent-ink: #FFFFFF;
+  --stable: #1D7A4B;
+  --stable-bg: #E4F2EA;
+  --moderate: #A86300;
+  --moderate-bg: #FBEFD9;
+  --unstable: #B42318;
+  --unstable-bg: #F8E2DF;
+  --track: #E1E7E5;
+  --font-display: "Bai Jamjuree", "IBM Plex Sans Thai", "Leelawadee UI", "Thonburi", sans-serif;
+  --font-body: "IBM Plex Sans Thai", "Leelawadee UI", "Thonburi", "Noto Sans Thai", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1514; --surface: #161F1D; --field: #1D2826; --ink: #E3EBE8; --muted: #9AA9A5; --line: #2B3836;
+    --accent: #4DB5AB; --accent-ink: #062320;
+    --stable: #62C792; --stable-bg: #15301F; --moderate: #E8AA3E; --moderate-bg: #33270E;
+    --unstable: #F07C70; --unstable-bg: #3A1A16; --track: #263331;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1514; --surface: #161F1D; --field: #1D2826; --ink: #E3EBE8; --muted: #9AA9A5; --line: #2B3836;
+  --accent: #4DB5AB; --accent-ink: #062320;
+  --stable: #62C792; --stable-bg: #15301F; --moderate: #E8AA3E; --moderate-bg: #33270E;
+  --unstable: #F07C70; --unstable-bg: #3A1A16; --track: #263331;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 40px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+header { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-size: 12.5px; letter-spacing: .06em; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.25; margin: 0; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); max-width: 70ch; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+button { font: inherit; cursor: pointer; border-radius: 8px; padding: 9px 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.primary:hover { filter: brightness(1.06); }
+.sample-note { font-size: 13px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+fieldset { margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 16px 18px 18px; min-width: 0; }
+legend { font-family: var(--font-display); font-weight: 600; font-size: 16.5px; padding: 0 6px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 16px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 13.5px; color: var(--ink); }
+.field .unit { color: var(--muted); }
+input, select {
+  font: inherit; font-size: 15px; width: 100%; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--field); color: var(--ink);
+}
+input { font-family: var(--font-data); font-size: 14.5px; }
+input::placeholder { font-family: var(--font-body); color: var(--muted); }
+.field.bad input, .field.bad select { border-color: var(--unstable); }
+.noloan { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+.actions .primary { padding: 12px 18px; font-size: 16px; }
+.msg { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--unstable-bg); color: var(--unstable); font-size: 14px; }
+aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+@media (max-width: 900px) { aside { position: static; } }
+.panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 18px; display: flex; flex-direction: column; gap: 14px; transition: opacity .2s; }
+.panel.stale { opacity: .55; }
+.panel h2 { font-family: var(--font-display); font-weight: 600; font-size: 16.5px; margin: 0; }
+.verdict { border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.verdict[data-level="Stable"] { background: var(--stable-bg); color: var(--stable); }
+.verdict[data-level="Moderate"] { background: var(--moderate-bg); color: var(--moderate); }
+.verdict[data-level="Unstable"] { background: var(--unstable-bg); color: var(--unstable); }
+.verdict .level { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.2; }
+.verdict p { margin: 0; color: var(--ink); font-size: 14px; }
+.probs { display: flex; flex-direction: column; gap: 10px; }
+.prob { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 4.6em; gap: 10px; align-items: center; font-size: 14px; }
+.bar { height: 10px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 99px; width: 0; transition: width .35s ease; }
+.prob[data-level="Stable"] .bar span { background: var(--stable); }
+.prob[data-level="Moderate"] .bar span { background: var(--moderate); }
+.prob[data-level="Unstable"] .bar span { background: var(--unstable); }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; text-align: right; }
+.ratios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 420px) { .ratios { grid-template-columns: minmax(0, 1fr); } }
+.ratio { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px; }
+.ratio span:first-child { font-size: 12.5px; color: var(--muted); }
+.ratio .num { text-align: left; font-size: 20px; }
+.code { font-size: 13px; color: var(--muted); }
+.code b { font-family: var(--font-data); font-weight: 500; color: var(--ink); }
+.empty { color: var(--muted); margin: 0; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+footer p { margin: 0; max-width: 95ch; }
+@media (prefers-reduced-motion: reduce) { .bar span, .panel { transition: none; } }
+</style>
+</head><body>
+<style>
+.formula { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.formula .score { font-family: var(--font-data); font-size: 22px; }
+.scale { position: relative; height: 10px; display: flex; }
+.scale span { height: 100%; }
+.scale .u { background: var(--unstable-bg); } .scale .m { background: var(--moderate-bg); } .scale .s { background: var(--stable-bg); }
+.scale i { position: absolute; top: -3px; width: 3px; height: 16px; background: var(--ink); border-radius: 2px; }
+.note { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--moderate-bg); color: var(--ink); font-size: 13.5px; }
+.note.info { background: var(--field); }
+[hidden] { display: none !important; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">ต้นแบบสาธิตการนำแบบจำลองไปใช้</span>
+    <h1>สาธิตการจำแนกระดับความมั่นคงทางการเงินส่วนบุคคล</h1>
+    <p class="lead">กรอกตัวเลข 10 รายการตามหน่วยของชุดข้อมูลสังเคราะห์ (ดอลลาร์สหรัฐ) หน้าเว็บคำนวณ 2 ทางคู่กัน คือ (ก) Neural Network ชุดตัวแปร S3′ ซึ่งไม่ใช้ข้อมูลประชากรศาสตร์ และ (ข) คะแนนตามสมการที่ (1) ที่ใช้นิยามป้ายกำกับ เพื่อสาธิตว่าแบบจำลองกู้สูตรคืนได้เพียงใดในกรณีที่ไม่รู้สูตร</p>
+    <div class="toolbar">
+      <button type="button" id="btnSample">ใส่ตัวอย่าง</button>
+      <button type="button" id="btnClear">ล้างข้อมูล</button>
+      <span class="sample-note" id="sampleNote">ตอนนี้แสดงตัวอย่าง: __SAMPLE_NOTE__</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>รายได้ รายจ่าย และเครดิต</legend>
+        <div class="fields">
+          <div class="field"><label for="monthly_income_usd">1. รายได้ต่อเดือน <span class="unit">(USD)</span></label>
+            <input id="monthly_income_usd" type="number" inputmode="decimal" min="0" step="any" placeholder="เช่น 1177.49"></div>
+          <div class="field"><label for="monthly_expenses_usd">2. รายจ่ายต่อเดือน <span class="unit">(USD)</span></label>
+            <input id="monthly_expenses_usd" type="number" inputmode="decimal" min="0" step="any" placeholder="เช่น 815.60"></div>
+          <div class="field"><label for="savings_usd">3. เงินออมสะสม <span class="unit">(USD)</span></label>
+            <input id="savings_usd" type="number" inputmode="decimal" min="0" step="any" placeholder="เช่น 98716.51"></div>
+          <div class="field"><label for="credit_score">4. คะแนนเครดิต <span class="unit">(สเกลชุดข้อมูล 300–850)</span></label>
+            <input id="credit_score" type="number" inputmode="numeric" min="300" max="850" step="1" placeholder="300–850"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>สินเชื่อและหนี้สิน</legend>
+        <div class="fields">
+          <div class="field"><label for="has_loan">5. มีการกู้สินเชื่อหรือไม่</label>
+            <select id="has_loan"><option value="">เลือก</option><option value="No">ไม่มี</option><option value="Yes">มี</option></select></div>
+        </div>
+        <div class="fields" id="loanFields" hidden style="margin-top:12px">
+          <div class="field"><label for="loan_type">6. ประเภทสินเชื่อ</label>
+            <select id="loan_type"><option value="">เลือก</option><option value="Education">การศึกษา</option><option value="Business">ธุรกิจ</option><option value="Car">ยานพาหนะ</option><option value="Home">ที่อยู่อาศัย</option></select></div>
+          <div class="field"><label for="loan_amount_usd">7. จำนวนเงินกู้ <span class="unit">(USD)</span></label>
+            <input id="loan_amount_usd" type="number" inputmode="decimal" min="0" step="any"></div>
+          <div class="field"><label for="loan_term_months">8. ระยะเวลากู้ <span class="unit">(เดือน)</span></label>
+            <input id="loan_term_months" type="number" inputmode="numeric" min="1" step="1"></div>
+          <div class="field"><label for="monthly_emi_usd">9. ค่างวดต่อเดือน <span class="unit">(USD)</span></label>
+            <input id="monthly_emi_usd" type="number" inputmode="decimal" min="0" step="any"></div>
+          <div class="field"><label for="loan_interest_rate_pct">10. อัตราดอกเบี้ย <span class="unit">(% ต่อปี)</span></label>
+            <input id="loan_interest_rate_pct" type="number" inputmode="decimal" min="0" step="any"></div>
+        </div>
+        <p class="noloan" id="noLoanNote" hidden>ไม่มีสินเชื่อ: ใช้ประเภทสินเชื่อ None และยอดกู้ ระยะเวลา ค่างวด ดอกเบี้ยเป็น 0 ตรงกับข้อมูลฝึก</p>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="primary" id="predict">คำนวณ</button>
+        <p class="msg" id="msg" hidden></p>
+        <p class="note info" id="rangeNote" hidden></p>
+      </div>
+    </form>
+
+    <aside>
+      <section class="panel" id="panel" aria-live="polite">
+        <h2>(ก) ผลจากแบบจำลอง Neural Network (S3′)</h2>
+        <p class="empty" id="empty" hidden>กรอกข้อมูลให้ครบ แล้วกดปุ่มคำนวณ</p>
+        <div id="result" hidden>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="verdict" id="verdict" data-level="Moderate">
+              <span class="level" id="level"></span>
+              <p id="levelDef"></p>
+            </div>
+            <div class="probs" id="probs"></div>
+            <div class="formula">
+              <h2>(ข) คะแนนตามสมการที่ (1)</h2>
+              <span class="score"><span id="fscore"></span> <span id="flevel" style="font-family:var(--font-body);font-size:15px"></span></span>
+              <div class="scale" id="scale"><span class="u"></span><span class="m"></span><span class="s"></span><i id="marker"></i></div>
+              <span class="code">จุดตัดจากชุดฝึก: <b id="cuts"></b></span>
+              <p class="note" id="agree" hidden></p>
+              <p class="note" id="nearCut" hidden></p>
+            </div>
+            <div>
+              <h2 style="margin-bottom:8px">อัตราส่วนจากตัวเลขที่กรอก</h2>
+              <div class="ratios">
+                <div class="ratio"><span>เงินคงเหลือต่อรายได้</span><span class="num" id="r1"></span></div>
+                <div class="ratio"><span>เงินออมต่อรายได้ทั้งปี</span><span class="num" id="r2"></span></div>
+                <div class="ratio"><span>ค่างวดต่อรายได้ (DTI)</span><span class="num" id="r3"></span></div>
+              </div>
+            </div>
+            <span class="code">รหัสผล: <b id="code"></b></span>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <p>แบบจำลอง: Neural Network ชุดตัวแปร S3′ (10 ตัวแปร ไม่ใช้ข้อมูลประชากรศาสตร์) ความถูกต้องบนชุดทดสอบร้อยละ __TEST_CA__ Brier score __BRIER__ และ ECE แยกระดับสูงสุด __ECE__ (ผ่านเกณฑ์ที่กำหนดไว้ก่อนตรวจ ≤ 0.02 จึงแสดงความน่าจะเป็นได้)</p>
+    <p>ข้อมูลฝึกเป็นข้อมูลการเงินส่วนบุคคลแบบสังเคราะห์ ป้ายกำกับนิยามจากสมการที่ (1) โดยผู้วิจัย ระดับที่แสดงจึงหมายถึงตำแหน่งในการแจกแจงของข้อมูลฝึก ไม่ใช่การประเมินสถานะทางการเงินจริงของผู้กรอก</p>
+    <p>ใช้เพื่อการศึกษาและสาธิตการทำซ้ำผลเท่านั้น ไม่ใช่คำแนะนำทางการเงิน หน้าเว็บคำนวณในเบราว์เซอร์ทั้งหมด ไม่ส่งหรือเก็บข้อมูลที่กรอก</p>
+    <p class="code">ที่มาของพารามิเตอร์: __SOURCE__</p>
+  </footer>
+</div>
+
+<script type="application/json" id="params">__PARAMS__</script>
+<script>
+/*
+ * model.js — คำนวณ Neural Network และคะแนนตามสมการที่ (1) ด้วย JavaScript
+ * NN: One-hot -> Standardize -> แทนค่าว่าง -> Normalize ของ NN -> ReLU -> Softmax (เหมือน Orange)
+ * สมการที่ (1): score = 30·S′ + 25·V′ + 25·C′ + 20·(1 − P_D) ค่า min–max และ P_D จากชุดฝึก
+ * ใช้ได้ทั้งในหน้าเว็บ (window.FinModel) และใน Node.js (require)
+ */
+(function (root) {
+  function featureValue(f, row) {
+    let z = row[f.source];
+    for (const s of f.steps) {
+      if (s.type === "indicator") {
+        z = (z === undefined || z === null || z === "") ? NaN : (z === f.category ? 1 : 0);
+      } else if (s.type === "normalize") {
+        z = (Number(z) - s.offset) * s.factor;
+      } else if (s.type === "impute") {
+        if (Number.isNaN(z)) z = s.value;
+      }
+    }
+    return Number(z);
+  }
+
+  function predictProba(params, row) {
+    let x = params.features.map(f => featureValue(f, row));
+    params.layers.forEach((layer, li) => {
+      const nOut = layer.b.length;
+      const y = new Array(nOut);
+      for (let j = 0; j < nOut; j++) {
+        let s = layer.b[j];
+        for (let i = 0; i < x.length; i++) s += x[i] * layer.W[i][j];
+        y[j] = s;
+      }
+      if (li < params.layers.length - 1) {
+        x = y.map(v => (v > 0 ? v : 0));
+      } else {
+        const m = Math.max(...y);
+        const e = y.map(v => Math.exp(v - m));
+        const t = e.reduce((a, b) => a + b, 0);
+        x = e.map(v => v / t);
+      }
+    });
+    const probs = new Array(params.class_values.length).fill(0);
+    params.class_index_of_output.forEach((ci, k) => { probs[ci] = x[k]; });
+    return probs;
+  }
+
+  function predict(params, row) {
+    const p = predictProba(params, row);
+    let best = 0;
+    for (let i = 1; i < p.length; i++) if (p[i] > p[best]) best = i;
+    return { label: params.class_values[best], probs: p };
+  }
+
+  const round2 = v => Math.round(v * 100) / 100;   // ชุดข้อมูลบันทึกอัตราส่วนสองตัวนี้ไว้ 2 ทศนิยม
+
+  function ratios(row) {
+    const inc = row.monthly_income_usd;
+    return {
+      surplus_ratio: (inc - row.monthly_expenses_usd) / inc,
+      savings_to_income_ratio: round2(row.savings_usd / (inc * 12)),
+      debt_to_income_ratio: round2(row.monthly_emi_usd / inc)
+    };
+  }
+
+  function percentileRank(F, x) {        // (จำนวนค่าในชุดฝึกที่ < x + 0.5 × จำนวนที่ = x) / n
+    const u = F.dti_values;
+    let lo = 0, hi = u.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (u[mid] < x) lo = mid + 1; else hi = mid; }
+    const less = F.dti_cum_less[lo] !== undefined ? F.dti_cum_less[lo] : F.n_train;
+    const equal = (lo < u.length && u[lo] === x) ? F.dti_counts[lo] : 0;
+    return (less + 0.5 * equal) / F.n_train;
+  }
+
+  function formulaScore(F, row) {
+    const r = ratios(row);
+    const mm = (v, k) => Math.min(1, Math.max(0, (v - F.min_max[k][0]) / (F.min_max[k][1] - F.min_max[k][0])));
+    const pd = percentileRank(F, r.debt_to_income_ratio);
+    const score = F.weights.S * mm(r.surplus_ratio, "surplus_ratio") + F.weights.V * mm(r.savings_to_income_ratio, "savings_to_income_ratio")
+      + F.weights.C * mm(row.credit_score, "credit_score") + F.weights.D * (1 - pd);
+    const label = score <= F.q1 ? "Unstable" : (score <= F.q2 ? "Moderate" : "Stable");
+    return { score, label, ratios: r, pd };
+  }
+
+  const api = { predictProba, predict, formulaScore, ratios };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.FinModel = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+(function () {
+  const params = JSON.parse(document.getElementById("params").textContent);
+  const F = params.formula;
+  const $ = id => document.getElementById(id);
+  const NUM = ["monthly_income_usd", "monthly_expenses_usd", "savings_usd", "credit_score"];
+  const LOAN_NUM = ["loan_amount_usd", "loan_term_months", "monthly_emi_usd", "loan_interest_rate_pct"];
+  const LEVEL = {
+    Stable: { th: "มั่นคง", def: "อยู่ในกลุ่มหนึ่งในสามที่คะแนนสูงที่สุดของข้อมูลฝึก" },
+    Moderate: { th: "ปานกลาง", def: "อยู่ในกลุ่มหนึ่งในสามช่วงกลางของข้อมูลฝึก" },
+    Unstable: { th: "ไม่มั่นคง", def: "อยู่ในกลุ่มหนึ่งในสามที่คะแนนต่ำที่สุดของข้อมูลฝึก" }
+  };
+  const SAMPLE = params.sample;
+
+  $("probs").innerHTML = params.class_values.map(c =>
+    `<div class="prob" data-level="${c}"><span>${LEVEL[c].th} (${c})</span><div class="bar"><span id="bar-${c}"></span></div><span class="num" id="p-${c}"></span></div>`
+  ).join("");
+  $("cuts").textContent = `${F.q1.toFixed(2)} และ ${F.q2.toFixed(2)} (เต็ม 100)`;
+  const lo = F.score_range[0], hi = F.score_range[1];
+  const pos = v => (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * 100;
+  const sc = $("scale").children;
+  sc[0].style.width = pos(F.q1) + "%"; sc[1].style.width = (pos(F.q2) - pos(F.q1)) + "%"; sc[2].style.width = (100 - pos(F.q2)) + "%";
+
+  function syncLoan() {
+    const v = $("has_loan").value;
+    $("loanFields").hidden = v !== "Yes";
+    $("noLoanNote").hidden = v !== "No";
+  }
+
+  function readForm() {
+    const errs = [], outside = [];
+    document.querySelectorAll(".field.bad").forEach(f => f.classList.remove("bad"));
+    const bad = (id, text) => { $(id).closest(".field").classList.add("bad"); errs.push(text); };
+    const row = { has_loan: $("has_loan").value };
+    if (!row.has_loan) bad("has_loan", "ยังไม่ได้เลือกข้อ 5");
+    const nums = row.has_loan === "Yes" ? NUM.concat(LOAN_NUM) : NUM;
+    for (const id of nums) {
+      const raw = $(id).value.trim();
+      const v = raw === "" ? NaN : Number(raw);
+      const label = "ข้อ " + $(id).labels[0].textContent.split(".")[0];
+      if (!Number.isFinite(v)) { bad(id, "ยังไม่ได้กรอก" + label); continue; }
+      if (v < 0) { bad(id, label + " ต้องไม่ติดลบ"); continue; }
+      row[id] = v;
+      const r = params.input_range[id];
+      if (r && (v < r[0] || v > r[1])) outside.push(`${label} (${r[0]}–${r[1]})`);
+    }
+    if (row.has_loan === "Yes") {
+      row.loan_type = $("loan_type").value;
+      if (!row.loan_type) bad("loan_type", "ยังไม่ได้เลือกข้อ 6");
+    } else {
+      row.loan_type = "None"; row.loan_amount_usd = 0; row.loan_term_months = 0; row.monthly_emi_usd = 0; row.loan_interest_rate_pct = 0;
+    }
+    if (!errs.length && !(row.monthly_income_usd > 0)) bad("monthly_income_usd", "รายได้ต่อเดือนต้องมากกว่า 0");
+    return { row, errs, outside };
+  }
+
+  function show(row, outside) {
+    const out = FinModel.predict(params, row);
+    const fs = FinModel.formulaScore(F, row);
+    $("verdict").dataset.level = out.label;
+    $("level").textContent = `${LEVEL[out.label].th} (${out.label})`;
+    $("levelDef").textContent = LEVEL[out.label].def;
+    params.class_values.forEach((c, i) => {
+      const pct = out.probs[i] * 100;
+      $("p-" + c).textContent = pct.toFixed(2) + "%";
+      $("bar-" + c).style.width = Math.min(100, Math.max(0, pct)) + "%";
+    });
+    $("fscore").textContent = fs.score.toFixed(2);
+    $("flevel").textContent = `→ ${LEVEL[fs.label].th} (${fs.label})`;
+    $("marker").style.left = `calc(${pos(fs.score)}% - 1.5px)`;
+    $("agree").hidden = out.label === fs.label;
+    $("agree").textContent = `แบบจำลองให้ผล ${out.label} แต่สมการที่ (1) ให้ ${fs.label} แสดงว่าแบบจำลองกู้สูตรคืนไม่ได้ในกรณีนี้`;
+    const gap = Math.min(Math.abs(fs.score - F.q1), Math.abs(fs.score - F.q2));
+    $("nearCut").hidden = gap > F.near_cut;
+    $("nearCut").textContent = `คะแนนห่างจากจุดตัดเพียง ${gap.toFixed(2)} คะแนน (น้อยกว่า ${F.near_cut}) ระดับอาจเปลี่ยนได้เมื่อตัวเลขเปลี่ยนเล็กน้อย`;
+    $("rangeNote").hidden = !outside.length;
+    $("rangeNote").textContent = "ค่าต่อไปนี้อยู่นอกช่วงของข้อมูลฝึก ผลอาจไม่น่าเชื่อถือ: " + outside.join(" · ");
+    const r = fs.ratios;
+    $("r1").textContent = (r.surplus_ratio * 100).toFixed(1) + "%";
+    $("r2").textContent = r.savings_to_income_ratio.toFixed(2) + " เท่า";
+    $("r3").textContent = (r.debt_to_income_ratio * 100).toFixed(0) + "%";
+    $("code").textContent = `${out.label} | ${fs.label} | ${fs.score.toFixed(4)}`;
+    $("result").hidden = false; $("empty").hidden = true; $("panel").classList.remove("stale");
+  }
+
+  function predictNow() {
+    const { row, errs, outside } = readForm();
+    if (errs.length) {
+      $("msg").textContent = "กรอกข้อมูลให้ครบถ้วนก่อนคำนวณ: " + errs.join(" · ");
+      $("msg").hidden = false;
+      return false;
+    }
+    $("msg").hidden = true;
+    show(row, outside);
+    return true;
+  }
+
+  function fill(sample) {
+    for (const [k, v] of Object.entries(sample)) if ($(k)) $(k).value = v;
+    syncLoan();
+  }
+
+  $("form").addEventListener("submit", e => { e.preventDefault(); predictNow(); });
+  $("form").addEventListener("input", () => {
+    $("sampleNote").hidden = true;
+    if (!$("result").hidden) $("panel").classList.add("stale");
+  });
+  $("has_loan").addEventListener("change", syncLoan);
+  $("btnSample").addEventListener("click", () => { fill(SAMPLE); predictNow(); $("sampleNote").hidden = false; });
+  $("btnClear").addEventListener("click", () => {
+    $("form").reset(); syncLoan();
+    document.querySelectorAll(".field.bad").forEach(f => f.classList.remove("bad"));
+    $("msg").hidden = true; $("rangeNote").hidden = true; $("result").hidden = true; $("empty").hidden = false; $("sampleNote").hidden = true;
+  });
+
+  fill(SAMPLE); predictNow();
+})();
+</script>
+</body></html>

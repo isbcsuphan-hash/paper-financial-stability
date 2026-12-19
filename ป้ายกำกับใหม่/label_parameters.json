@@ -1,0 +1,27 @@
+{
+  "formula": "stability_score = 30*S' + 25*V' + 25*C' + 20*(1 - P_D)",
+  "seed": 2026,
+  "n_total": 32424,
+  "n_train": 25940,
+  "n_test": 6484,
+  "min_max_from_train": {
+    "surplus_ratio": {
+      "min": 0.10001235510331954,
+      "max": 0.6999927356648123
+    },
+    "savings_to_income_ratio": {
+      "min": 0.1,
+      "max": 10.0
+    },
+    "credit_score": {
+      "min": 300.0,
+      "max": 850.0
+    }
+  },
+  "P_D": "(train values < x + 0.5 * train values == x) / n_train, debt_to_income_ratio as given in the dataset",
+  "tertile_cuts_from_train": {
+    "q1": 43.539707416570224,
+    "q2": 56.44034363748425
+  },
+  "class_rule": "Unstable if score <= q1; Moderate if score <= q2; else Stable"
+}

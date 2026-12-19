@@ -1,0 +1,2 @@
+[2026-12-13 19:59:56] phase=test Orange 3.40.0, scikit-learn 1.5.2, Python 3.12.10, Windows-11-10.0.26300-SP0; train=25940 test=6484 limit=0
+[2026-12-13 20:11:32] phase=repeats Orange 3.40.0, scikit-learn 1.5.2, Python 3.12.10, Windows-11-10.0.26300-SP0; train=25940 test=6484 limit=0

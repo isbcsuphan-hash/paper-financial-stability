@@ -1,0 +1,50 @@
+﻿family,scenario,compare,b,c,chi2,p,p_holm,significant_0.05
+A,S1,Neural Network vs Tree,461,21,399.836,5.98e-89,8.97e-88,True
+A,S1,Neural Network vs Random Forest,265,21,206.465,8.11e-47,7.3e-46,True
+A,S1,Neural Network vs Logistic Regression,132,17,87.221,9.7e-21,7.76e-20,True
+A,S1,Neural Network vs kNN,1917,23,1847.139,0.0,0.0,True
+A,S2,Neural Network vs Tree,969,96,713.976,2.73e-157,5.19e-156,True
+A,S2,Neural Network vs Random Forest,547,95,316.824,7.12e-71,7.84e-70,True
+A,S2,Neural Network vs Logistic Regression,634,99,389.026,1.35e-86,1.89e-85,True
+A,S2,Neural Network vs kNN,2490,60,2313.742,0.0,0.0,True
+A,S3,Neural Network vs Tree,950,128,625.27,5.34e-138,9.61e-137,True
+A,S3,Neural Network vs Random Forest,506,134,215.064,1.08e-48,1.08e-47,True
+A,S3,Neural Network vs Logistic Regression,640,110,373.121,3.91e-83,5.09e-82,True
+A,S3,Neural Network vs kNN,2706,100,2418.398,0.0,0.0,True
+A,S3p,Neural Network vs Tree,876,50,735.016,7.27e-162,1.45e-160,True
+A,S3p,Neural Network vs Random Forest,480,46,356.443,1.68e-79,2.01e-78,True
+A,S3p,Neural Network vs Logistic Regression,686,44,562.851,2.02e-124,3.43e-123,True
+A,S3p,Neural Network vs kNN,913,39,800.556,4.09e-176,8.58e-175,True
+A,S4,Neural Network vs Tree,814,675,12.79,0.000349,0.00244,True
+A,S4,Neural Network vs Random Forest,442,458,0.25,0.617,1.0,False
+A,S4,Neural Network vs Logistic Regression,461,421,1.724,0.189,0.946,False
+A,S4,Neural Network vs kNN,1725,644,492.36,4.37e-109,6.99e-108,True
+A,S5,kNN vs Tree,1277,1232,0.772,0.38,1.0,False
+A,S5,kNN vs Random Forest,1033,961,2.528,0.112,0.671,False
+A,S5,kNN vs Logistic Regression,1344,1306,0.517,0.472,1.0,False
+A,S5,kNN vs Neural Network,926,902,0.289,0.591,1.0,False
+B,S1-S2,Tree,823,254,299.558,4.11e-67,4.52e-66,True
+B,S1-S2,Random Forest,443,99,217.065,3.95e-49,3.56e-48,True
+B,S1-S2,Logistic Regression,618,62,452.978,1.62e-100,2.27e-99,True
+B,S1-S2,kNN,909,237,392.88,1.95e-87,2.54e-86,True
+B,S1-S2,Neural Network,158,22,101.25,8.11e-24,4.05e-23,True
+B,S1-S3,Tree,847,290,271.887,4.4e-61,4.4e-60,True
+B,S1-S3,Random Forest,409,106,177.095,2.09e-40,1.67e-39,True
+B,S1-S3,Logistic Regression,646,56,494.189,1.75e-109,2.62e-108,True
+B,S1-S3,kNN,1126,239,575.089,4.39e-127,7.02e-126,True
+B,S1-S3,Neural Network,200,25,134.56,4.12e-31,2.47e-30,True
+B,S3-S3p,Tree,141,259,34.222,4.92e-09,1.47e-08,True
+B,S3-S3p,Random Forest,68,128,17.76,2.51e-05,5.01e-05,True
+B,S3-S3p,Logistic Regression,29,39,1.191,0.275,0.275,False
+B,S3-S3p,kNN,343,2197,1351.815,6.21e-296,1.43e-294,True
+B,S3-S3p,Neural Network,42,164,71.073,3.44e-17,1.38e-16,True
+B,S3-S4,Tree,1755,520,669.343,1.39e-147,2.36e-146,True
+B,S3-S4,Random Forest,1840,310,1087.368,1.84e-238,3.49e-237,True
+B,S3-S4,Logistic Regression,1715,287,1017.147,3.37e-223,6.06e-222,True
+B,S3-S4,kNN,757,364,137.078,1.16e-31,8.12e-31,True
+B,S3-S4,Neural Network,2021,103,1730.174,0.0,0.0,True
+B,S4-S5,Tree,2812,756,1183.583,2.25e-259,4.51e-258,True
+B,S4-S5,Random Forest,2950,712,1366.513,3.98e-299,9.54e-298,True
+B,S4-S5,Logistic Regression,2880,732,1276.193,1.69e-279,3.54e-278,True
+B,S4-S5,kNN,2084,1015,368.062,4.95e-82,5.93e-81,True
+B,S4-S5,Neural Network,2844,670,1343.748,3.52e-294,7.74e-293,True

@@ -1,0 +1,3 @@
+﻿variant,scenario,description,lr_config_id,lr_params,n_features_base,n_features_new,cv_ca_base,cv_sd_base,cv_ca_new,cv_sd_new,test_ca_base,test_ca_new,ci_low_new,ci_high_new,delta_pts,nn_test_ca,gap_closed_vs_nn,b,c,chi2,p,lr_form,p_holm,verdict_rule
+M3-ก,S3,LR + log ของตัวเลขดิบ (4 คอลัมน์),1,"{""penalty"": ""l2"", ""C"": 1}",16,20,0.87968,0.0031,0.92452,0.00226,0.88341,0.92829,0.92175,0.93431,4.488,0.96514,0.5491,439,148,143.271,5.13e-33,"solver=lbfgs, coef_shape=(3, 46)",1.03e-32,สนับสนุน
+M3-ข,S1,LR + P_D,1,"{""penalty"": ""l2"", ""C"": 1}",19,20,0.97583,0.0011,0.99194,0.00094,0.9744,0.99198,0.9895,0.99388,1.758,0.99213,0.9916,121,7,99.758,1.72e-23,"solver=lbfgs, coef_shape=(3, 46)",1.72e-23,สนับสนุน

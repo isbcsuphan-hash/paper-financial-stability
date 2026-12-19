@@ -1,0 +1,13 @@
+ตรวจการปรับเทียบ สถานการณ์ S3p | วันที่รัน 2026-12-14 18:33
+Python 3.12.10 | Windows-11-10.0.26300-SP0 | numpy 2.3.5 | matplotlib 3.11.2
+จำนวนแถวชุดทดสอบ: 6,484
+Tree                 CA  85.66  Brier 0.26700 (ไฟล์ 0.26700)  ECE แยกชั้น Unstable 0.0633 Moderate 0.1130 Stable 0.0503  ECE top-label 0.1128
+Random Forest        CA  91.70  Brier 0.13555 (ไฟล์ 0.13555)  ECE แยกชั้น Unstable 0.0438 Moderate 0.0745 Stable 0.0367  ECE top-label 0.0777
+Logistic Regression  CA  88.49  Brier 0.17484 (ไฟล์ 0.17484)  ECE แยกชั้น Unstable 0.0096 Moderate 0.0281 Stable 0.0146  ECE top-label 0.0231
+kNN                  CA  84.92  Brier 0.22137 (ไฟล์ 0.22137)  ECE แยกชั้น Unstable 0.0250 Moderate 0.0199 Stable 0.0200  ECE top-label 0.0228
+Neural Network       CA  98.40  Brier 0.02312 (ไฟล์ 0.02312)  ECE แยกชั้น Unstable 0.0045 Moderate 0.0069 Stable 0.0051  ECE top-label 0.0065
+
+เกณฑ์ (ประกาศล่วงหน้า): ECE แยกชั้นของ Neural Network ≤ 0.02 ทุกชั้น
+ผล: ECE สูงสุดของ NN = 0.0069 → ผ่าน: แสดงความน่าจะเป็นในเว็บแอปได้
+หมายเหตุ: คำนวณจากความน่าจะเป็นที่บันทึกไว้ 5 ทศนิยม ไม่ได้ปรับเทียบใหม่ ไม่ได้ใช้ชุดทดสอบเลือกค่าใด ๆ
+บันทึก calibration_results.csv, calibration_bins.csv, figure_s_calibration.png/.pdf ใน ผลรันใหม่

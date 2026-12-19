@@ -1,0 +1,19 @@
+ค่าสุ่ม (seed) = 2026
+ชุดฝึก 25,940 รายการ ชุดทดสอบ 6,484 รายการ
+จุดตัดเทอร์ไทล์จากชุดฝึก: 43.5397 และ 56.4403
+ช่วงคะแนน: 5.45–93.12
+ค่าคะแนนซ้ำที่จุดตัด: 0 และ 0
+ชุดฝึก: Unstable 8,647, Moderate 8,646, Stable 8,647
+ชุดทดสอบ: Unstable 2,152, Moderate 2,172, Stable 2,160
+ตรวจซ้ำ: คะแนนชุดฝึกที่คำนวณใหม่ต่างจากไฟล์ไม่เกิน 0.00e+00
+ป้ายกำกับใหม่ตรงกับป้ายเดิม (ฉบับส่งครั้งแรก): 99.57% ของ 32,424 รายการ
+ตารางไขว้ ป้ายเดิม (แถว) × ป้ายใหม่ (คอลัมน์):
+financial_stability_new  Moderate  Stable  Unstable
+financial_stability_old                            
+Moderate                    10742      60         5
+Stable                          2   10747         0
+Unstable                       74       0     10794
+SHA-256
+  ไฟล์ดิบ synthetic_personal_finance_dataset.csv: b54172efe63e9c32bc0e1281ee22a79d9ae0def21786b1cc75ffb252539f7012
+  finance_stability_train.csv: 23760c83dd4af56f0b9d8d840c9c501509ffd3c50a1ea484942cd682a98ee6fd
+  finance_stability_test.csv: a83e34e1ccffe4de8eaab1fa0eb8681b0f5b34a482ad353cb5b5136a5bf48643

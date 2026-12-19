@@ -1,0 +1,5 @@
+[2026-12-14 18:08:32] permutation importance Orange 3.40.0, scikit-learn 1.5.2, Python 3.12.10, Windows-11-10.0.26300-SP0
+ตรวจ: NN S3 ฝึกใหม่ได้ test CA 0.96514 ตรง test_metrics_v2.csv
+Spearman ระหว่าง permutation กับ Gain Ratio = 0.618 (p = 0.0108, n = 16)
+ตัวแปรประชากรศาสตร์ ค่าลดลงสูงสุด 0.12 จุด
+5 อันดับแรก (permutation): monthly_expenses_usd, savings_usd, credit_score, monthly_income_usd, loan_type
