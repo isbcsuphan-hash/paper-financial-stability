@@ -15,7 +15,7 @@ Comments inside the scripts are in Thai. This README explains every file in Engl
 | Python | 3.12 (Windows 10/11) |
 | Node.js + Playwright (Chromium), web-app check only | Node.js 22 |
 
-All scripts except `credit_score_independence.py` and `check_web_app.js` run with the Python interpreter bundled with Orange 3.40.0.
+All scripts except `credit_score_independence.py`, `extra_metrics.py` and `check_web_app.js` run with the Python interpreter bundled with Orange 3.40.0.
 On Windows this interpreter is usually `%LOCALAPPDATA%\Programs\Orange\python.exe`.
 The scripts print a warning if the Orange or scikit-learn version differs.
 
@@ -83,6 +83,7 @@ python m3_lr_experiments.py ป้ายกำกับใหม่ ผลรั
 python permutation_importance.py ป้ายกำกับใหม่ ผลรันใหม่
 python calibration_check.py ผลรันใหม่ --lang en              # reliability diagram
 python credit_score_independence.py data/synthetic_personal_finance_dataset.csv   # needs only pandas + scikit-learn
+python extra_metrics.py ผลรันใหม่                               # AUC, Precision, Recall, F1, MCC; needs only pandas + scikit-learn
 
 # 5. Figures
 python make_figure2.py ผลรันใหม่ --ci --lang en --out figure1_msu   # Figure 1 in the article
@@ -111,6 +112,7 @@ Notes:
 | `selected_configs.csv` | configuration chosen for each model × scenario (30 rows; used by step 3) |
 | `test_metrics_v2.csv` | test CA with 95% Wilson CI, training CA, recall per class, QWK, Brier score, ceiling, % of ceiling, selected parameters |
 | `mcnemar_v2.csv` | McNemar tests with Holm-adjusted p-values |
+| `extra_metrics.csv` | macro AUC (one-vs-rest), macro Precision, macro Recall, macro F1 and MCC from the prediction files (accuracy re-checked against `test_metrics_v2.csv`) |
 | `confusion_v2.csv` | confusion matrices |
 | `ceilings_v2.json` | theoretical ceiling of each scenario |
 | `repeat_runs_v2.csv` | mean ± SD of CA over 10 repeated runs |
