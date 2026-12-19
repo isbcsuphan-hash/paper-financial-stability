@@ -1,11 +1,11 @@
 /*
- * check_web_app_v2.js — ตรวจหน้าเว็บสาธิตฉบับแก้ไข (web_app_v2.html) ทั้งขั้นตอนในเบราว์เซอร์จริง
+ * check_web_app.js — ตรวจหน้าเว็บสาธิต (web_app.html) ทั้งขั้นตอนในเบราว์เซอร์จริง
  * ป้อนชุดทดสอบทีละแถวผ่านช่องกรอก 10 ช่อง -> กดปุ่มคำนวณ -> อ่านผลที่หน้าเว็บแสดง แล้วเทียบ
  *   (ก) ระดับและความน่าจะเป็นของแบบจำลอง เทียบ Neural Network S3′ จาก Orange (S3p_test_predictions_v2.csv)
  *   (ข) ระดับตามสมการที่ (1) เทียบป้ายกำกับจริงในไฟล์ และคะแนนเทียบ stability_score
  * เกณฑ์ (ประกาศล่วงหน้า): ระดับ (ก) ตรง Orange 100% และระดับ (ข) ตรงป้ายจริง 100% ไม่งั้นถือว่าไม่ผ่าน
  * ต้องมี Node.js และ playwright (Chromium)
- *   node check_web_app_v2.js web_app_v2.html ../ป้ายกำกับใหม่/finance_stability_test.csv ../ผลรันใหม่/predictions_v2/S3p_test_predictions_v2.csv web_app_v2_check
+ *   node check_web_app.js web_app.html ../ป้ายกำกับใหม่/finance_stability_test.csv ../ผลรันใหม่/predictions_v2/S3p_test_predictions_v2.csv web_app_v2_check
  * ผลลัพธ์: web_app_v2_check.txt (สรุป), web_app_v2_check.csv (รายแถว), web_app_v2_screenshot.png
  */
 const fs = require("fs");
@@ -94,7 +94,7 @@ const inputs = test.map(r => Object.fromEntries(FIELDS.map(f => [f, r[f]])));
   const f = x => x.toLocaleString("en-US"), pct = x => (100 * x).toFixed(2) + "%";
   const pass = nnAgree === n && fAgree === n && missing === 0 && noResult === 0 && !errors.length;
   const txt = [
-    "ตรวจหน้าเว็บสาธิตฉบับแก้ไขทั้งขั้นตอนในเบราว์เซอร์ (check_web_app_v2.js)",
+    "ตรวจหน้าเว็บสาธิตฉบับแก้ไขทั้งขั้นตอนในเบราว์เซอร์ (check_web_app.js)",
     "วันที่รัน: " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC | Chromium (Playwright) | Node.js " + process.version,
     "ไฟล์หน้าเว็บ: " + path.basename(htmlPath) + " | ชุดทดสอบ: " + path.basename(testPath) + " | ผล Orange: " + path.basename(predPath),
     "วิธีตรวจ: ป้อนแต่ละแถวผ่านช่องกรอก 10 ช่อง กดปุ่มคำนวณ อ่านผลที่หน้าเว็บแสดง",

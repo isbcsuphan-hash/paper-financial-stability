@@ -1,4 +1,4 @@
-"""สร้างหน้าเว็บสาธิตฉบับแก้ไข (web_app_v2.html) จากแบบจำลอง S3′ (financial stability label study)
+"""สร้างหน้าเว็บสาธิต (web_app.html) จากแบบจำลอง S3′ (financial stability label study)
 
 สิ่งที่สคริปต์ทำ (ไม่ฝึกแบบจำลองใหม่ ไม่ใช้ชุดทดสอบเลือกค่าใด ๆ):
   1. อ่าน Neural Network S3′ ที่ evaluate_orange.py บันทึกไว้ แล้วส่งออกพารามิเตอร์ด้วยวิธีเดียวกับ export_model_js.py
@@ -9,8 +9,8 @@
 ตัวอย่างบนหน้าเว็บ = แถวที่ 400 ของชุดทดสอบใหม่ (ตัวอย่างในรูปที่ 3 ฉบับเดิมอยู่ในชุดฝึกของการแบ่งใหม่ จึงใช้ไม่ได้)
 
 วิธีรัน (ที่โฟลเดอร์ แก้ไขรอบ1):
-  & $py "เว็บแอป_v2\\build_web_app_v2.py"
-ผลลัพธ์ในโฟลเดอร์ เว็บแอป_v2: web_app_v2.html, model_params_s3p.json, build_log.txt
+  & $py "เว็บแอป\\build_web_app.py"
+ผลลัพธ์ในโฟลเดอร์ เว็บแอป: web_app.html, model_params_s3p.json, build_log.txt
 """
 import csv
 import datetime
@@ -33,7 +33,7 @@ TRAIN = os.path.join(ROOT, "ป้ายกำกับใหม่", "finance_s
 TEST = os.path.join(ROOT, "ป้ายกำกับใหม่", "finance_stability_test.csv")
 METRICS = os.path.join(ROOT, "ผลรันใหม่", "test_metrics_v2.csv")
 CALIB = os.path.join(ROOT, "ผลรันใหม่", "calibration_results.csv")
-TEMPLATE = os.path.join(HERE, "web_app_v2_template.html")
+TEMPLATE = os.path.join(HERE, "web_app_template.html")
 WEIGHTS = {"S": 30, "V": 25, "C": 25, "D": 20}
 NEAR_CUT = 2.0  # เตือนเมื่อคะแนนห่างจุดตัดน้อยกว่าค่านี้ (ค่าที่ทีมกำหนดเพื่อการแสดงผล)
 INPUTS = ["monthly_income_usd", "monthly_expenses_usd", "savings_usd", "has_loan", "loan_type", "loan_amount_usd",
@@ -186,11 +186,11 @@ def main():
     rep = {"__PARAMS__": json.dumps(params, ensure_ascii=False).replace("</", "<\\/"),
            "__SAMPLE_NOTE__": f"แถวที่ {SAMPLE_ROW} ของชุดทดสอบ ({sr['user_id']} ค่าจริง {sr['financial_stability']})",
            "__TEST_CA__": f"{test_ca:.2f}", "__BRIER__": f"{brier:.3f}", "__ECE__": f"{ece:.3f}",
-           "__SOURCE__": f"{os.path.basename(MODEL)}, label_parameters.json, การแจกแจง DTI ของชุดฝึก (build_web_app_v2.py)"}
+           "__SOURCE__": f"{os.path.basename(MODEL)}, label_parameters.json, การแจกแจง DTI ของชุดฝึก (build_web_app.py)"}
     for k, v in rep.items():
         assert k in html, k
         html = html.replace(k, v)
-    out = os.path.join(HERE, "web_app_v2.html")
+    out = os.path.join(HERE, "web_app.html")
     open(out, "w", encoding="utf-8").write(html)
     say(f"บันทึก {os.path.basename(out)} SHA-256 {sha256(out)} และ {os.path.basename(pj)}")
     open(os.path.join(HERE, "build_log.txt"), "w", encoding="utf-8").write("\n".join(log) + "\n")
