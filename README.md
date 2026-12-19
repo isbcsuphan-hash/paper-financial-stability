@@ -15,7 +15,7 @@ Comments inside the scripts are in Thai. This README explains every file in Engl
 | Python | 3.12 (Windows 10/11) |
 | Node.js + Playwright (Chromium), web-app check only | Node.js 22 |
 
-All scripts except `credit_score_independence.py` and `check_web_app_v2.js` run with the Python interpreter bundled with Orange 3.40.0.
+All scripts except `credit_score_independence.py` and `check_web_app.js` run with the Python interpreter bundled with Orange 3.40.0.
 On Windows this interpreter is usually `%LOCALAPPDATA%\Programs\Orange\python.exe`.
 The scripts print a warning if the Orange or scikit-learn version differs.
 
@@ -36,7 +36,7 @@ The Thai folder names are kept because the scripts refer to them.
 | `ป้ายกำกับใหม่/` | labelled data | train/test split with the `financial_stability` label, label parameters, label log |
 | `ผลรันใหม่/` | results | tuning, test-set metrics, statistical tests, supplementary experiments, figures |
 | `ผลรันใหม่/predictions_v2/` | predictions | row-level test-set predictions and class probabilities of all five models in each scenario |
-| `เว็บแอป_v2/` | web app | demonstration web page (S3′ model), its build script and its browser check |
+| `เว็บแอป/` | web app | demonstration web page (S3′ model), its build script and its browser check |
 
 ## Label definition (Equation 1)
 
@@ -90,8 +90,8 @@ python make_figure3.py ผลรันใหม่ --lang en --out figure2_msu  
 python make_figure_arch.py ผลรันใหม่                                # Figure 3 (web-app architecture)
 
 # 6. Web app (needs ผลรันใหม่/models_v2/, which step 3 creates)
-python เว็บแอป_v2/build_web_app_v2.py
-node เว็บแอป_v2/check_web_app_v2.js เว็บแอป_v2/web_app_v2.html ป้ายกำกับใหม่/finance_stability_test.csv ผลรันใหม่/predictions_v2/S3p_test_predictions_v2.csv เว็บแอป_v2/ผลตรวจ/web_app_v2_check
+python เว็บแอป/build_web_app.py
+node เว็บแอป/check_web_app.js เว็บแอป/web_app.html ป้ายกำกับใหม่/finance_stability_test.csv ผลรันใหม่/predictions_v2/S3p_test_predictions_v2.csv เว็บแอป/ผลตรวจ/web_app_v2_check
 ```
 
 Notes:
@@ -101,6 +101,7 @@ Notes:
 - `make_labels_log.txt` also compares the labels with an earlier label file of the same formula. That file is not included, so this comparison is not reproduced; omit the optional third argument of `make_labels.py`.
 - The fitted Orange models (`ผลรันใหม่/models_v2/*.pkcls`) are not included. They are pickle files and should not be opened from untrusted sources. Step 3 recreates them.
 - The `*_run_log.txt` files record the software versions and dates of the original runs.
+- The web-app folder and its four files were renamed after the original run (the suffix `_v2` was dropped). Log files such as `เว็บแอป/build_log.txt` and `เว็บแอป/ผลตรวจ/web_app_v2_check.txt` still show the original names. Output files of the analysis scripts keep their original `_v2` names because the scripts write them under those names.
 
 ## Result files (`ผลรันใหม่/`)
 
@@ -120,9 +121,9 @@ Notes:
 | `figure1_msu.png`, `figure2_msu.png`, `figure_arch.png` | Figures 1–3 of the article |
 | `figure_s_calibration.png` | reliability diagram |
 
-## Web app (`เว็บแอป_v2/`)
+## Web app (`เว็บแอป/`)
 
-`web_app_v2.html` is a single self-contained page that runs entirely in the browser and stores nothing the user enters.
+`web_app.html` is a single self-contained page that runs entirely in the browser and stores nothing the user enters.
 
 The probability it shows is the probability that the model assigns a profile to a class **defined by Equation 1**.
 It is not a measured probability of real financial stability.
@@ -130,6 +131,12 @@ Because S3′ has a 100% ceiling, the model in effect recovers the formula.
 
 `ผลตรวจ/web_app_v2_check.txt` reports a browser-level check of all 6,484 test rows.
 The page heading label was shortened after this check; nothing that the page computes was changed.
+
+## Licence
+
+- Code (scripts and web-app files): MIT License, see `LICENSE`.
+- `data/synthetic_personal_finance_dataset.csv`: Apache License 2.0, see `data/NOTICE.txt`.
+- The labelled files in `ป้ายกำกับใหม่/` and the prediction files are derived from that dataset; the Apache 2.0 notice in `data/NOTICE.txt` applies to them as well.
 
 ## Use of AI tools
 
